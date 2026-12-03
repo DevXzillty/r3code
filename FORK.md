@@ -43,7 +43,9 @@ Every line changed in a file R3 or T3 Code also edits can conflict on a later up
 - Don't edit database migrations, and don't hard-code port 3773, `com.t3tools.t3code` or
   `T3 Code.app`.
 - Before committing, run `pnpm run bots:compat` (R3's isolation check, which compares against
-  `upstream/main`) and `node scripts/check-changed.ts r3/feat/bots-v1`.
+  `upstream/main`) and `node scripts/check-changed.ts r3/feat/bots-v1`. On Windows, the Linux
+  updater tests in `scripts/r3-update/linux.test.ts` fail (they need symlinks and Linux temp
+  paths); every other check passed on R3's `fe97f0990a`.
 
 A feature others would want belongs in a PR to R3 instead: branch from `origin/feat/bots-v1`,
 push it to origin and open the PR against `rohit3a/t3code` `feat/bots-v1`. Once it merges, the
@@ -52,7 +54,10 @@ next sync brings it back and there's nothing left to maintain here. R3's rules a
 
 ## Running and building
 
-Needs Node 26.13.1 and pnpm 12 (see `package.json`).
+Needs the Node version in `package.json` `engines` (26.13.1 now) and pnpm 12. On this PC, fnm
+keeps that Node beside the system Node 24: typing `r3code` in PowerShell opens this folder and
+switches to the pinned version (installing it if R3 moved on). Without the profile, use
+`fnm exec --using=26.13.1 pnpm.cmd <command>`.
 
 ```powershell
 pnpm install
